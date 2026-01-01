@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    # 数据源配置：使用mysql
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 数据源配置：mysql服务器地址和默认数据库
+    url: jdbc:mysql://localhost:3306/springsecurity?useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&serverTimezone=UTC
+    username: root
+    password: 1234
+
+  jpa:
+    show-sql: true  # 启用SQL打印
+    open-in-view: true
+    hibernate:
+      ddl-auto: update
+      # 可选值：create, create-drop, update, validate, none
+      #   create：每次运行都删除旧表创建新表
+      #   create-drop：启动时创建表，结束时删除表
+      #   update：根据实体类更新表结构，保留原有数据
+      #   validate：只校验表结构，不做修改
+      #   none：不做任何操作
+    defer-datasource-initialization: true # 用于控制数据源初始化的时机，延迟数据源初始化，以确保在执行import.sql脚本时，Hibernate已经完成DDL操作并创建了所需的数据库表。
+    properties:
+      hibernate:
+        format_sql: true  # 美化输出SQL语句
